@@ -1,0 +1,36 @@
+    :root { --bg:#0c0d1d; --card:#171a33; --border:rgba(255,255,255,.1); --text:#f2f3ff; --muted:#9ca2c6; --a:#f472b6; --b:#8b5cf6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:radial-gradient(900px 600px at 50% 0%,rgba(244,114,182,.15),transparent 60%),var(--bg); color:var(--text); min-height:100vh; padding:24px; }
+    @keyframes ring { 0%,100%{transform:rotate(0)} 15%{transform:rotate(18deg)} 30%{transform:rotate(-16deg)} 45%{transform:rotate(12deg)} 60%{transform:rotate(-8deg)} 75%{transform:rotate(4deg)} }
+    @keyframes pop { 0%{transform:scale(0)} 70%{transform:scale(1.2)} 100%{transform:scale(1)} }
+    @keyframes dropIn { from{opacity:0;transform:translateY(-10px) scale(.96)} to{opacity:1;transform:none} }
+    @keyframes slideIn { from{opacity:0;transform:translateX(20px)} to{opacity:1;transform:none} }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+    @keyframes ping { 0%{transform:scale(1);opacity:.7} 100%{transform:scale(2.2);opacity:0} }
+    .top { max-width:900px; margin:20px auto; display:flex; justify-content:space-between; align-items:center; animation:fadeUp .6s ease both; }
+    .brand { font-size:1.4rem; font-weight:800; background:linear-gradient(90deg,var(--a),var(--b)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .bell-wrap { position:relative; }
+    .bell { width:52px; height:52px; border-radius:16px; border:1px solid var(--border); background:rgba(255,255,255,.05); color:var(--text); font-size:1.4rem; cursor:pointer; display:grid; place-items:center; transition:.25s; }
+    .bell:hover { background:rgba(255,255,255,.1); transform:translateY(-2px); }
+    .bell.shake { animation:ring .8s ease; transform-origin:top center; }
+    .count { position:absolute; top:-6px; right:-6px; min-width:22px; height:22px; border-radius:999px; background:linear-gradient(135deg,var(--a),var(--b)); font-size:.72rem; font-weight:700; display:grid; place-items:center; padding:0 6px; animation:pop .4s ease; box-shadow:0 0 0 3px var(--bg); }
+    .count.zero { display:none; }
+    .ping { position:absolute; top:-6px; right:-6px; width:22px; height:22px; border-radius:50%; background:var(--a); animation:ping 1.4s infinite; pointer-events:none; }
+    .count.zero ~ .ping { display:none; }
+    .dropdown { position:absolute; right:0; top:68px; width:340px; max-height:440px; overflow:auto; background:var(--card); border:1px solid var(--border); border-radius:20px; box-shadow:0 30px 60px rgba(0,0,0,.5); transform-origin:top right; display:none; z-index:20; }
+    .dropdown.open { display:block; animation:dropIn .3s cubic-bezier(.2,.8,.2,1) both; }
+    .dhead { display:flex; justify-content:space-between; align-items:center; padding:16px 18px; border-bottom:1px solid var(--border); position:sticky; top:0; background:var(--card); z-index:1; }
+    .dhead b { font-size:1rem; }
+    .dhead button { background:none; border:none; color:var(--a); cursor:pointer; font:inherit; font-size:.85rem; }
+    .item { display:flex; gap:12px; padding:14px 18px; border-bottom:1px solid var(--border); cursor:pointer; transition:background .25s; animation:slideIn .4s ease both; animation-delay:var(--d); position:relative; }
+    .item:hover { background:rgba(255,255,255,.04); }
+    .item.unread::before { content:""; position:absolute; left:7px; top:24px; width:7px; height:7px; border-radius:50%; background:var(--a); }
+    .avatar { width:40px; height:40px; border-radius:50%; display:grid; place-items:center; font-weight:700; flex-shrink:0; background:linear-gradient(135deg,var(--a),var(--b)); }
+    .txt { flex:1; min-width:0; }
+    .txt p { font-size:.9rem; line-height:1.4; }
+    .txt small { color:var(--muted); font-size:.75rem; }
+    .empty { padding:30px; text-align:center; color:var(--muted); }
+    .panel { max-width:900px; margin:60px auto 0; text-align:center; color:var(--muted); animation:fadeUp .7s ease .2s both; }
+    .panel button { margin-top:14px; padding:12px 22px; border:none; border-radius:999px; background:linear-gradient(135deg,var(--a),var(--b)); color:#fff; font:inherit; font-weight:600; cursor:pointer; transition:transform .2s; }
+    .panel button:hover { transform:translateY(-2px); }
+  

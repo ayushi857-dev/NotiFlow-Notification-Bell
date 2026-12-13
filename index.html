@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notification Bell</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">Inbox</div>
+    <div class="bell-wrap" id="wrap">
+      <button class="bell" id="bell" aria-label="Notifications">🔔</button>
+      <span class="count" id="count">0</span>
+      <span class="ping" id="ping"></span>
+      <div class="dropdown" id="dropdown">
+        <div class="dhead"><b>Notifications</b><button id="markAll">Mark all read</button></div>
+        <div id="list"></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="panel">
+    <p>Click the bell to see your notifications.</p>
+    <button id="simulate">Send a new notification</button>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
